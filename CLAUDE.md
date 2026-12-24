@@ -25,12 +25,10 @@ that id — the whole difference between an admin filing a company for someone a
 names the database and the resolvers use, so a rename is never local to this repo. The **`en-GB` locale**
 `formatDateTime` renders with is a market choice, not a name.
 
-⚠️ **Never run the mutation gate by hand.** `yarn test:mutation` is **hook-only** — it runs when
-`pre-push` calls it and at no other time, not to check a change, not on one file. Never invoke `stryker`
-directly either. To reproduce a survivor, apply the mutant by hand in the source and run `yarn test`
+⚠️ **Never run the mutation gate by hand.** `yarn test:mutation` is **CI-only** —
+`.github/workflows/gates.yml` runs it and no git hook does, not to check a change, not on one file. Never invoke
+`stryker` directly either. To reproduce a survivor, apply the mutant by hand in the source and run `yarn test`
 instead. Why: [`REPO.md`](./REPO.md).
-⚠️ Since ADR-055 the script has a second caller, `.github/workflows/gates.yml`, which runs it on
-every pull request — two callers, both automated, and a hand is neither.
 
 ⚠️ **`/admin-authenticated-resource` does not 404 for this tier's requests.** It implements
 `shopOwnerCompanies`, `companyAdd`, `companyUpdate` and `companyDel` under the same names with
@@ -56,7 +54,10 @@ that message. Merging is the user's call alone.
 metrics, mutation score 100 — the same bar as every other repo. `git commit --no-verify` is not needed
 here and must not be used; a red gate is fixed with a test.
 
-⚠️ **`osv-scanner.toml` ignores `GHSA-vfj7-8cjw-p6xm` (braces, no patched release) until 2027-01-15, under ADR-057.** The entry expires on purpose: after that date the Scorecard Vulnerabilities check and the pre-push floor gate fail again, and that failure is the review. Delete the entry as soon as a patched `braces` exists; do not just push the date out.
+⚠️ **`osv-scanner.toml` ignores `GHSA-vfj7-8cjw-p6xm` (braces, no patched release) until 2027-01-15, under
+ADR-057.** The entry expires on purpose: after that date the Scorecard Vulnerabilities check and the
+`scorecard-floor` CI job fail again, and that failure is the review. Delete the entry as soon as a patched
+`braces` exists; do not just push the date out.
 
 ## Cross-repo
 
